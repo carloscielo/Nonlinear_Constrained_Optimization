@@ -21,15 +21,20 @@ clc
 % 
 % OPTIONS - final parameters to the function
 
-%the following function tests our non linear constraints
-[c,ceq] = nonlcon(x0)
-
-
+%NonLinear Cons
 function [c, ceq] = nonlcon(x)
 c = 25.0 - x(1)*x(2)*x(3)*x(4);
 ceq = sum(x.^2)-40;
 end
 
-pnkectove = @(x) x(1)*
+%the following objective function tests...
+objective = @(x) x(1)*x(4)*(x(1)+x(2)+x(3))+x(3);
+
+
+lb = 1.0*ones(4);
+ub = 5.0*ones(4);
+
+disp(['initial objective:' num2str(objective(x0))])
+
 
 

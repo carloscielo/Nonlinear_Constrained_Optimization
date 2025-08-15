@@ -20,24 +20,33 @@ clc
 % NONLCON = non linear constraints, usually an equality
 % 
 % OPTIONS - final parameters to the function
+nlcon = @nonlcon
+x = fmincon(objective,x0,A, B, Aeq, Beq, lb, ub, nlcon)
 
-%the following function tests our non linear constraints
-[c,ceq] = nonlcon(x0)
+%X(0)
 
+x0 = [1,5,5,1];
 
+%NonLinear Constraints,
 function [c, ceq] = nonlcon(x)
 c = 25.0 - x(1)*x(2)*x(3)*x(4);
 ceq = sum(x.^2)-40;
 end
 
-%the following objective function tests...
+%Objective function to minimize,
 objective = @(x) x(1)*x(4)*(x(1)+x(2)+x(3))+x(3);
+disp(['initial objective:' num2str(objective(x0))])
 
-
+%Upper and lower bounts
 lb = 1.0*ones(4);
 ub = 5.0*ones(4);
 
-disp(['initial objective:' num2str(objective(x0))])
+%linear constraints, we dont have any
+A = [];
+B = [];
+Aeq = [];
+Beq = [];
+
 
 
 
