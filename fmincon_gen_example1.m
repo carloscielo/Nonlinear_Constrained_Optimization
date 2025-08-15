@@ -4,7 +4,7 @@ clc
 %fmincon has a few arguments and parameters discussed below the function
 %handle can be written as follows 
 %
-%[X,FVAL,EXITFLAG,OUTPUT,LAMBDA,GRAD,HESSIAN] = 
+%[X,FEVAL,EXITFLAG,OUTPUT,LAMBDA,GRAD,HESSIAN] = 
 %fmincon(FUN, X0, A, B, Aeq, Beq, LB, UB, NONLCON, OPTIONS)
 %
 %FUN = objective function which it is the goal to minimize
@@ -20,18 +20,15 @@ clc
 % NONLCON = non linear constraints, usually an equality
 % 
 % OPTIONS - final parameters to the function
-nlcon = @nonlcon
-x = fmincon(objective,x0,A, B, Aeq, Beq, lb, ub, nlcon)
+%
+%The following is a extremely generic example of running fmincon. 
+
 
 %X(0)
-
 x0 = [1,5,5,1];
 
 %NonLinear Constraints,
-function [c, ceq] = nonlcon(x)
-c = 25.0 - x(1)*x(2)*x(3)*x(4);
-ceq = sum(x.^2)-40;
-end
+nlcon = @nonlcon;
 
 %Objective function to minimize,
 objective = @(x) x(1)*x(4)*(x(1)+x(2)+x(3))+x(3);
@@ -47,6 +44,11 @@ B = [];
 Aeq = [];
 Beq = [];
 
+[x,feval,exitflag,output] = fmincon(objective,x0,A, B, Aeq, Beq, lb, ub, nlcon)
+disp(['final objective: ' num2str(objective(x))])
 
-
+function [c, ceq] = nonlcon(x)
+c = 25.0 - x(1)*x(2)*x(3)*x(4);
+ceq = sum(x.^2)-40;
+end
 
